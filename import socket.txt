@@ -1,0 +1,32 @@
+import socket
+
+target = input("Enter website (example: google.com): ")
+
+print("\n=== BASIC VULNERABILITY SCAN REPORT ===\n")
+
+# Common ports to scan
+ports = [21, 22, 23, 25, 53, 80, 443]
+
+print("[+] Checking Open Ports...")
+
+for port in ports:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1)
+
+    result = s.connect_ex((target, port))
+
+    if result == 0:
+        print(f"Port {port}: OPEN")
+    else:
+        print(f"Port {port}: CLOSED")
+
+    s.close()
+
+print("\n=== Security Suggestions ===")
+print("1. Close unnecessary open ports.")
+print("2. Use a firewall to restrict access.")
+print("3. Keep software updated.")
+print("4. Enable HTTPS for secure communication.")
+print("5. Regularly monitor network activity.")
+
+print("\n=== Scan Completed ===")
